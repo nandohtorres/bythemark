@@ -1,6 +1,6 @@
 # ByTheMark — Cloud Security & AI Governance Architecture
 
-![ByTheMark: cloud security and AI governance architecture, v0.7.1 design specification](assets/diagrams/svg/00-readme-header.svg)
+![ByTheMark: cloud security and AI governance architecture, v0.7.1 design specification. Banner art: Heaving a Lead, 1807.](assets/diagrams/svg/00-readme-header.svg)
 
 **v0.7.1 · Architecture and design specification · Proposed AWS design**
 
@@ -105,4 +105,4 @@ Fernando Torres set the security goals, directed the architecture and made the p
 
 ## License
 
-Copyright © 2026 Fernando Torres. The documentation and diagrams are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE). You may share and adapt them with attribution.
+Copyright © 2026 Fernando Torres. The documentation and diagrams are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE). You may share and adapt them with attribution. The banner illustration, *Heaving a Lead* (1807, [Royal Museums Greenwich](https://commons.wikimedia.org/wiki/File:Heaving_a_Lead_RMG_PU7765.tiff)), is in the public domain.
