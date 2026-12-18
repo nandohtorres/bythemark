@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1290" height="760" viewBox="0 0 1290 760" role="img" aria-labelledby="t-02-aws-trust-boundaries d-02-aws-trust-boundaries" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t-02-aws-trust-boundaries">AWS accounts and trust boundaries</title>
+<desc id="d-02-aws-trust-boundaries">Separate accounts, credentials and decision rights. Shared management is outside the independence guarantee.</desc>
+<defs>
+<marker id="arrow-default" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+<marker id="arrow-ai" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7E22CE"/></marker>
+<marker id="arrow-evidence" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0F766E"/></marker>
+<marker id="arrow-stop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+<marker id="arrow-human" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B45309"/></marker>
+</defs>
+<rect x="0" y="0" width="1290" height="760" rx="14" fill="#FFFFFF" stroke="#CBD5E1"/>
+<text x="28" y="38" font-size="19" font-weight="700" fill="#0F172A">AWS accounts and trust boundaries</text>
+<text x="28" y="60" font-size="12.5" fill="#475569">Separate accounts, credentials and decision rights. Shared management is outside the independence guarantee.</text>
+<rect x="28" y="78" width="1234" height="96" rx="10" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.3" stroke-dasharray="6 4"/>
+<text x="40" y="96" font-size="11" font-weight="700" letter-spacing="0.6" fill="#B91C1C">ORGANIZATION MANAGEMENT</text>
+<text x="1250" y="96" font-size="10.5" text-anchor="end" font-style="italic" fill="#B91C1C">Human bootstrap only · no CI trust · outside the independence guarantee</text>
+<rect x="28" y="200" width="300" height="300" rx="10" fill="#F8FAFC" stroke="#64748B" stroke-width="1.3" stroke-dasharray="6 4"/>
+<text x="40" y="218" font-size="11" font-weight="700" letter-spacing="0.6" fill="#64748B">CONTROL PLANE</text>
+<rect x="348" y="200" width="300" height="300" rx="10" fill="#F8FAFC" stroke="#64748B" stroke-width="1.3" stroke-dasharray="6 4"/>
+<text x="360" y="218" font-size="11" font-weight="700" letter-spacing="0.6" fill="#64748B">SANDBOX</text>
+<rect x="668" y="200" width="290" height="300" rx="10" fill="#F8FAFC" stroke="#64748B" stroke-width="1.3" stroke-dasharray="6 4"/>
+<text x="680" y="218" font-size="11" font-weight="700" letter-spacing="0.6" fill="#64748B">SECURITY TOOLING</text>
+<rect x="978" y="200" width="274" height="300" rx="10" fill="#F8FAFC" stroke="#64748B" stroke-width="1.3" stroke-dasharray="6 4"/>
+<text x="990" y="218" font-size="11" font-weight="700" letter-spacing="0.6" fill="#64748B">LOGGING</text>
+<rect x="308" y="540" width="180" height="150" rx="10" fill="#F8FAFC" stroke="#64748B" stroke-width="1.3" stroke-dasharray="6 4"/>
+<text x="318" y="558" font-size="10" font-weight="700" letter-spacing="0.3" fill="#64748B">DEVELOPMENT / STAGING</text>
+<rect x="508" y="540" width="150" height="150" rx="10" fill="#F8FAFC" stroke="#64748B" stroke-width="1.3" stroke-dasharray="6 4"/>
+<text x="517" y="558" font-size="10" font-weight="700" letter-spacing="0.3" fill="#64748B">SEPARATE CLOUD LAB</text>
+<rect x="978" y="540" width="274" height="150" rx="10" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.3" stroke-dasharray="6 4"/>
+<text x="990" y="558" font-size="11" font-weight="700" letter-spacing="0.6" fill="#0F766E">RECOVERY</text>
+<path d="M178.0,570.0 L178.0,466.0" fill="none" stroke="#B45309" stroke-width="1.6" marker-end="url(#arrow-human)"/>
+<path d="M308.0,317.0 L338.0,317.0 L338.0,255.0 L368.0,255.0" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow-default)"/>
+<path d="M308.0,327.0 L343.0,327.0 L343.0,441.0 L368.0,441.0" fill="none" stroke="#B91C1C" stroke-width="1.6" marker-end="url(#arrow-stop)"/>
+<path d="M628.0,255.0 L688.0,255.0" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow-default)"/>
+<path d="M688.0,267.0 L658.0,267.0 L658.0,317.0 L628.0,317.0" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow-default)"/>
+<path d="M688.0,379.0 L673,379 L673,332 L628,332" fill="none" stroke="#0F766E" stroke-width="1.6" marker-end="url(#arrow-evidence)"/>
+<path d="M498.0,230.0 L498.0,188.0 L1115.0,188.0 L1115.0,230.0" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow-default)"/>
+<path d="M998.0,317.0 L938.0,317.0" fill="none" stroke="#0F766E" stroke-width="1.6" marker-end="url(#arrow-evidence)"/>
+<path d="M998.0,379.0 L968.0,379.0 L968.0,441.0 L938.0,441.0" fill="none" stroke="#0F766E" stroke-width="1.6" marker-end="url(#arrow-evidence)"/>
+<path d="M580.0,133.0 L1270.0,133.0 L1270.0,441.0 L1232.0,441.0" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow-default)"/>
+<path d="M1115.0,466.0 L1115.0,585.0" fill="none" stroke="#0F766E" stroke-width="1.6" marker-end="url(#arrow-evidence)"/>
+<path d="M938.0,598.0 L968.0,598.0 L968.0,613.0 L998.0,613.0" fill="none" stroke="#B45309" stroke-width="1.6" marker-end="url(#arrow-human)"/>
+<rect x="50" y="108" width="250" height="50" rx="9" fill="#E0ECFF" stroke="#1D4ED8" stroke-width="1.6"/>
+<text x="175.0" y="129.0" text-anchor="middle" font-size="13" font-weight="600" fill="#0B1F4D" fill-opacity="1">Organization controls</text>
+<text x="175.0" y="146.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#0B1F4D" fill-opacity="0.85">SCPs, federation, delegation</text>
+<rect x="330" y="108" width="250" height="50" rx="9" fill="#E0ECFF" stroke="#1D4ED8" stroke-width="1.6"/>
+<text x="455.0" y="129.0" text-anchor="middle" font-size="13" font-weight="600" fill="#0B1F4D" fill-opacity="1">Organization trail</text>
+<text x="455.0" y="146.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#0B1F4D" fill-opacity="0.85">definition only</text>
+<rect x="48" y="230" width="260" height="50" rx="9" fill="#E0ECFF" stroke="#1D4ED8" stroke-width="1.6"/>
+<rect x="56" y="221" width="25.2" height="18" rx="9" fill="#1D4ED8"/><text x="68.6" y="234" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">01</text>
+<text x="178.0" y="251.0" text-anchor="middle" font-size="13" font-weight="600" fill="#0B1F4D" fill-opacity="1">Gate and scope authority</text>
+<text x="178.0" y="268.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#0B1F4D" fill-opacity="0.85">MFA, exact subject</text>
+<rect x="48" y="292" width="260" height="50" rx="9" fill="#E0ECFF" stroke="#1D4ED8" stroke-width="1.6"/>
+<rect x="56" y="283" width="25.2" height="18" rx="9" fill="#1D4ED8"/><text x="68.6" y="296" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">05</text>
+<text x="178.0" y="313.0" text-anchor="middle" font-size="13" font-weight="600" fill="#0B1F4D" fill-opacity="1">Workflow and stop state</text>
+<text x="178.0" y="330.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#0B1F4D" fill-opacity="0.85">dispatch via scoped roles</text>
+<rect x="48" y="354" width="260" height="50" rx="9" fill="#F3E8FF" stroke="#7E22CE" stroke-width="1.6" stroke-dasharray="6 4"/>
+<rect x="56" y="345" width="25.2" height="18" rx="9" fill="#7E22CE"/><text x="68.6" y="358" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">05</text>
+<text x="178.0" y="375.0" text-anchor="middle" font-size="13" font-weight="600" fill="#3B0764" fill-opacity="1">Model broker</text>
+<text x="178.0" y="392.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#3B0764" fill-opacity="0.85">off by default</text>
+<rect x="48" y="416" width="260" height="50" rx="9" fill="#E0ECFF" stroke="#1D4ED8" stroke-width="1.6"/>
+<text x="178.0" y="437.0" text-anchor="middle" font-size="13" font-weight="600" fill="#0B1F4D" fill-opacity="1">Redacted operator view</text>
+<text x="178.0" y="454.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#0B1F4D" fill-opacity="0.85">server-side authorization</text>
+<rect x="368" y="230" width="260" height="50" rx="9" fill="#E0ECFF" stroke="#1D4ED8" stroke-width="1.6"/>
+<rect x="376" y="221" width="25.2" height="18" rx="9" fill="#1D4ED8"/><text x="388.6" y="234" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">02</text>
+<text x="498.0" y="251.0" text-anchor="middle" font-size="13" font-weight="600" fill="#0B1F4D" fill-opacity="1">Bounded evaluator</text>
+<text x="498.0" y="268.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#0B1F4D" fill-opacity="0.85">pinned task, unique role</text>
+<rect x="368" y="292" width="260" height="50" rx="9" fill="#F1F5F9" stroke="#475569" stroke-width="1.6"/>
+<text x="498.0" y="313.0" text-anchor="middle" font-size="13" font-weight="600" fill="#0F172A" fill-opacity="1">Internal NLB</text>
+<text x="498.0" y="330.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#0F172A" fill-opacity="0.85">TCP passthrough</text>
+<path d="M498,342 L498,354" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow-default)"/>
+<rect x="368" y="354" width="260" height="50" rx="9" fill="#F1F5F9" stroke="#475569" stroke-width="1.6"/>
+<text x="498.0" y="375.0" text-anchor="middle" font-size="13" font-weight="600" fill="#0F172A" fill-opacity="1">Service members A and B</text>
+<text x="498.0" y="392.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#0F172A" fill-opacity="0.85">dedicated subnets, two AZs</text>
+<rect x="368" y="416" width="260" height="50" rx="9" fill="#FEE2E2" stroke="#B91C1C" stroke-width="1.6"/>
+<text x="498.0" y="437.0" text-anchor="middle" font-size="13" font-weight="600" fill="#450A0A" fill-opacity="1">Quarantine SG + ACL</text>
+<text x="498.0" y="454.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#450A0A" fill-opacity="0.85">prebuilt, exact member</text>
+<rect x="688" y="230" width="250" height="50" rx="9" fill="#E0ECFF" stroke="#1D4ED8" stroke-width="1.6"/>
+<text x="813.0" y="251.0" text-anchor="middle" font-size="13" font-weight="600" fill="#0B1F4D" fill-opacity="1">Controlled gateway</text>
+<text x="813.0" y="268.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#0B1F4D" fill-opacity="0.85">TLS proxy · stream cutoff</text>
+<rect x="688" y="292" width="250" height="50" rx="9" fill="#E0ECFF" stroke="#1D4ED8" stroke-width="1.6"/>
+<rect x="696" y="283" width="25.2" height="18" rx="9" fill="#1D4ED8"/><text x="708.6" y="296" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">06</text>
+<text x="813.0" y="313.0" text-anchor="middle" font-size="13" font-weight="600" fill="#0B1F4D" fill-opacity="1">Verifier</text>
+<text x="813.0" y="330.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#0B1F4D" fill-opacity="0.85">signed verdicts</text>
+<rect x="688" y="354" width="250" height="50" rx="9" fill="#E0ECFF" stroke="#1D4ED8" stroke-width="1.6"/>
+<rect x="696" y="345" width="25.2" height="18" rx="9" fill="#1D4ED8"/><text x="708.6" y="358" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">06</text>
+<text x="813.0" y="375.0" text-anchor="middle" font-size="13" font-weight="600" fill="#0B1F4D" fill-opacity="1">Independent observer</text>
+<text x="813.0" y="392.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#0B1F4D" fill-opacity="0.85">read-only identity</text>
+<rect x="688" y="416" width="250" height="50" rx="9" fill="#E0ECFF" stroke="#1D4ED8" stroke-width="1.6"/>
+<text x="813.0" y="437.0" text-anchor="middle" font-size="13" font-weight="600" fill="#0B1F4D" fill-opacity="1">Daily witness</text>
+<text x="813.0" y="454.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#0B1F4D" fill-opacity="0.85">separate signing key</text>
+<rect x="998" y="230" width="234" height="50" rx="9" fill="#D9F5EF" stroke="#0F766E" stroke-width="1.6"/>
+<text x="1115.0" y="251.0" text-anchor="middle" font-size="13" font-weight="600" fill="#042F2E" fill-opacity="1">Logging intake</text>
+<text x="1115.0" y="268.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#042F2E" fill-opacity="0.85">private API, SigV4</text>
+<rect x="998" y="292" width="234" height="50" rx="9" fill="#D9F5EF" stroke="#0F766E" stroke-width="1.6"/>
+<text x="1115.0" y="313.0" text-anchor="middle" font-size="13" font-weight="600" fill="#042F2E" fill-opacity="1">Ledger + sealed versions</text>
+<text x="1115.0" y="330.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#042F2E" fill-opacity="0.85">append-only</text>
+<rect x="998" y="354" width="234" height="50" rx="9" fill="#D9F5EF" stroke="#0F766E" stroke-width="1.6"/>
+<text x="1115.0" y="375.0" text-anchor="middle" font-size="13" font-weight="600" fill="#042F2E" fill-opacity="1">Five-minute anchors</text>
+<text x="1115.0" y="392.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#042F2E" fill-opacity="0.85">head commitments</text>
+<rect x="998" y="416" width="234" height="50" rx="9" fill="#D9F5EF" stroke="#0F766E" stroke-width="1.6"/>
+<text x="1115.0" y="437.0" text-anchor="middle" font-size="13" font-weight="600" fill="#042F2E" fill-opacity="1">Trail + observations</text>
+<text x="1115.0" y="454.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#042F2E" fill-opacity="0.85">Object Lock, versioned</text>
+<rect x="78" y="570" width="200" height="56" rx="9" fill="#FEF3C7" stroke="#B45309" stroke-width="1.6"/>
+<text x="178.0" y="594.0" text-anchor="middle" font-size="13" font-weight="600" fill="#451A03" fill-opacity="1">Operator</text>
+<text x="178.0" y="611.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#451A03" fill-opacity="0.85">human, MFA</text>
+<rect x="323" y="585" width="150" height="56" rx="9" fill="#F1F5F9" stroke="#475569" stroke-width="1.6"/>
+<text x="398.0" y="609.0" text-anchor="middle" font-size="13" font-weight="600" fill="#0F172A" fill-opacity="1">Synthetic data</text>
+<text x="398.0" y="626.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#0F172A" fill-opacity="0.85">no live evidence</text>
+<rect x="523" y="585" width="120" height="56" rx="9" fill="#F1F5F9" stroke="#475569" stroke-width="1.6"/>
+<text x="583.0" y="609.0" text-anchor="middle" font-size="13" font-weight="600" fill="#0F172A" fill-opacity="1">Posture demo</text>
+<text x="583.0" y="626.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#0F172A" fill-opacity="0.85">isolated</text>
+<rect x="688" y="570" width="250" height="56" rx="9" fill="#FEF3C7" stroke="#B45309" stroke-width="1.6"/>
+<text x="813.0" y="594.0" text-anchor="middle" font-size="13" font-weight="600" fill="#451A03" fill-opacity="1">Recovery owner</text>
+<text x="813.0" y="611.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#451A03" fill-opacity="0.85">separate recovery MFA</text>
+<rect x="998" y="585" width="234" height="56" rx="9" fill="#D9F5EF" stroke="#0F766E" stroke-width="1.6"/>
+<text x="1115.0" y="609.0" text-anchor="middle" font-size="13" font-weight="600" fill="#042F2E" fill-opacity="1">Recovery copy</text>
+<text x="1115.0" y="626.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#042F2E" fill-opacity="0.85">own keys, no delete sync</text>
+<rect x="163.0" y="509.0" width="30.0" height="18" rx="9" fill="#FFFFFF" stroke="#B45309" stroke-opacity="0.35"/><text x="178.0" y="522.0" text-anchor="middle" font-size="10.5" fill="#B45309">MFA</text>
+<rect x="293.0" y="277.0" width="90.0" height="18" rx="9" fill="#FFFFFF" stroke="#334155" stroke-opacity="0.35"/><text x="338.0" y="290.0" text-anchor="middle" font-size="10.5" fill="#334155">operation ref</text>
+<rect x="316.0" y="391.0" width="54.0" height="18" rx="9" fill="#FFFFFF" stroke="#B91C1C" stroke-opacity="0.35"/><text x="343.0" y="404.0" text-anchor="middle" font-size="10.5" fill="#B91C1C">restrict</text>
+<rect x="639.0" y="246.0" width="38.0" height="18" rx="9" fill="#FFFFFF" stroke="#334155" stroke-opacity="0.35"/><text x="658.0" y="259.0" text-anchor="middle" font-size="10.5" fill="#334155">read</text>
+<rect x="732.0" y="179.0" width="148.0" height="18" rx="9" fill="#FFFFFF" stroke="#334155" stroke-opacity="0.35"/><text x="806.0" y="192.0" text-anchor="middle" font-size="10.5" fill="#334155">SigV4 claim submission</text>
+<rect x="937.0" y="308.0" width="52.0" height="18" rx="9" fill="#FFFFFF" stroke="#0F766E" stroke-opacity="0.35"/><text x="963.0" y="321.0" text-anchor="middle" font-size="10.5" fill="#0F766E">evidence</text>
+<rect x="1052.0" y="124.0" width="96.0" height="18" rx="9" fill="#FFFFFF" stroke="#334155" stroke-opacity="0.35"/><text x="1100.0" y="137.0" text-anchor="middle" font-size="10.5" fill="#334155">trail delivery</text>
+<rect x="1040.0" y="516.5" width="150.0" height="18" rx="9" fill="#FFFFFF" stroke="#0F766E" stroke-opacity="0.35"/><text x="1115.0" y="529.5" text-anchor="middle" font-size="10.5" fill="#0F766E">same-Region replication</text>
+<text x="368" y="488" font-size="11" fill="#475569">Evaluator path via gateway and internal NLB</text>
+<rect x="28" y="723" width="22" height="14" rx="4" fill="#FEF3C7" stroke="#B45309" stroke-width="1.4"/>
+<text x="58" y="734" font-size="11" fill="#334155">Human decision</text>
+<rect x="156" y="723" width="22" height="14" rx="4" fill="#E0ECFF" stroke="#1D4ED8" stroke-width="1.4"/>
+<text x="186" y="734" font-size="11" fill="#334155">Deterministic service</text>
+<rect x="306" y="723" width="22" height="14" rx="4" fill="#F3E8FF" stroke="#7E22CE" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="336" y="734" font-size="11" fill="#334155">Optional AI (off by default)</text>
+<rect x="486" y="723" width="22" height="14" rx="4" fill="#D9F5EF" stroke="#0F766E" stroke-width="1.4"/>
+<text x="516" y="734" font-size="11" fill="#334155">Protected evidence</text>
+<rect x="629" y="723" width="22" height="14" rx="4" fill="#F1F5F9" stroke="#475569" stroke-width="1.4"/>
+<text x="659" y="734" font-size="11" fill="#334155">Owned lab resource</text>
+<rect x="776" y="723" width="22" height="14" rx="4" fill="#FEE2E2" stroke="#B91C1C" stroke-width="1.4"/>
+<text x="806" y="734" font-size="11" fill="#334155">Restrictive / stop path</text>
+<text x="1262" y="738" text-anchor="end" font-size="10.5" fill="#64748B">ByTheMark v0.7.0 · proposed design · not implemented</text>
+</svg>

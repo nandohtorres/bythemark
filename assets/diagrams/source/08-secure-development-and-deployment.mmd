@@ -1,0 +1,15 @@
+%% Proposed design. Editable logical view. Companion SVG uses a separate layout.
+flowchart LR
+    D1["Reviewed seed bundle"]:::human --> D2["Human bootstrap"]:::human --> D3["Credential-free checks"]:::det --> D4["Proposed change (PR)<br/>no credentials, no state"]:::lab
+    D4 --> J["Trusted checks + scanners"]:::det --> RV{"Restricted?"}:::det
+    RV -->|yes| R3["Second trusted human authors<br/>Owner reviews"]:::human
+    RV -->|no| RO["Owner reviews"]:::human
+    R3 --> M["Merge"]:::det
+    RO --> M
+    M --> P["Provenance record"]:::ev --> SG["Staging, synthetic"]:::lab --> DA["Deployment approval"]:::human --> PR["Production, same digest"]:::lab
+    classDef human fill:#FEF3C7,stroke:#B45309,color:#451A03
+    classDef det fill:#E0ECFF,stroke:#1D4ED8,color:#0B1F4D
+    classDef ai fill:#F3E8FF,stroke:#7E22CE,color:#3B0764,stroke-dasharray: 6 4
+    classDef ev fill:#D9F5EF,stroke:#0F766E,color:#042F2E
+    classDef lab fill:#F1F5F9,stroke:#475569,color:#0F172A
+    classDef stop fill:#FEE2E2,stroke:#B91C1C,color:#450A0A

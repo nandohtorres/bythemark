@@ -1,0 +1,15 @@
+%% Proposed design. Editable logical view. Companion SVG uses a separate layout.
+flowchart LR
+    OP["Operator asks"]:::human --> AU["01 Fresh authority check"]:::det
+    AU --> CK{"Evidence rules pass?"}:::det
+    CK -->|no| NC["No model call<br/>gap recorded, human told"]:::stop
+    CK -->|yes| PJ["04 Minimal projection"]:::det --> BR["05 Model broker<br/>route, Region, reservation"]:::det
+    BR -. approved route .-> MD["Qualified model"]:::ai
+    MD -.-> OC["Output checks<br/>citations, revision, fields"]:::det
+    OC -->|labeled advice, separate| VW["Operator view<br/>verdict shown first"]:::det
+    classDef human fill:#FEF3C7,stroke:#B45309,color:#451A03
+    classDef det fill:#E0ECFF,stroke:#1D4ED8,color:#0B1F4D
+    classDef ai fill:#F3E8FF,stroke:#7E22CE,color:#3B0764,stroke-dasharray: 6 4
+    classDef ev fill:#D9F5EF,stroke:#0F766E,color:#042F2E
+    classDef lab fill:#F1F5F9,stroke:#475569,color:#0F172A
+    classDef stop fill:#FEE2E2,stroke:#B91C1C,color:#450A0A

@@ -1,0 +1,19 @@
+%% Proposed design. Editable logical view. Companion SVG uses a separate layout.
+flowchart LR
+    subgraph C["Containment of an independently confirmed member"]
+      C1["Independent confirmation"]:::det --> C2["Authorize and serialize"]:::det --> C3["Quarantine SG, then ACL"]:::stop --> C4["Observe both paths"]:::ev --> C5["Human review"]:::human
+    end
+    subgraph S["Stop and supervised recovery"]
+      S1["Restrictive stop"]:::stop --> S2["Deny covered work"]:::stop --> S3["Reconcile outstanding"]:::det --> S4["Preserve restrictions"]:::det --> RV{"Ready to restore?"}:::human
+      RV -->|missing or uncertain: hold| S4
+      RV -->|all checks pass| R1["Restore member groups<br/>ACL still bound"]:::det --> R2["Recheck, then restore ACL"]:::det --> R3["Independent verification"]:::ev
+      R3 -->|verified| OK["Record outcome"]:::ok
+      R3 -->|uncertain| ES["Escalate, assess isolation"]:::stop
+    end
+    classDef human fill:#FEF3C7,stroke:#B45309,color:#451A03
+    classDef det fill:#E0ECFF,stroke:#1D4ED8,color:#0B1F4D
+    classDef ai fill:#F3E8FF,stroke:#7E22CE,color:#3B0764,stroke-dasharray: 6 4
+    classDef ev fill:#D9F5EF,stroke:#0F766E,color:#042F2E
+    classDef lab fill:#F1F5F9,stroke:#475569,color:#0F172A
+    classDef stop fill:#FEE2E2,stroke:#B91C1C,color:#450A0A
+    classDef ok fill:#DCFCE7,stroke:#15803D,color:#052E16

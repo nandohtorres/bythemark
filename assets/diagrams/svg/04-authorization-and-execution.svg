@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="600" viewBox="0 0 1300 600" role="img" aria-labelledby="t-04-authorization-and-execution d-04-authorization-and-execution" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t-04-authorization-and-execution">Authorization and execution</title>
+<desc id="d-04-authorization-and-execution">Recheck permission before each dispatch. Requested, accepted and observed are different facts.</desc>
+<defs>
+<marker id="arrow-default" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+<marker id="arrow-ai" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7E22CE"/></marker>
+<marker id="arrow-evidence" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0F766E"/></marker>
+<marker id="arrow-stop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+<marker id="arrow-human" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B45309"/></marker>
+</defs>
+<rect x="0" y="0" width="1300" height="600" rx="14" fill="#FFFFFF" stroke="#CBD5E1"/>
+<text x="28" y="38" font-size="19" font-weight="700" fill="#0F172A">Authorization and execution</text>
+<text x="28" y="60" font-size="12.5" fill="#475569">Recheck permission before each dispatch. Requested, accepted and observed are different facts.</text>
+<path d="M190.0,222.0 L220.0,222.0" fill="none" stroke="#B45309" stroke-width="1.6" marker-end="url(#arrow-human)"/>
+<path d="M380.0,222.0 L410.0,222.0" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow-default)"/>
+<path d="M515.0,162.0 L515.0,132.0" fill="none" stroke="#B91C1C" stroke-width="1.6" marker-end="url(#arrow-stop)"/>
+<path d="M620.0,222.0 L660.0,222.0" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow-default)"/>
+<path d="M515.0,282.0 L515.0,310.0" fill="none" stroke="#334155" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#arrow-default)"/>
+<path d="M850.0,222.0 L880.0,222.0" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow-default)"/>
+<path d="M1060.0,222.0 L1090.0,222.0" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow-default)"/>
+<path d="M1180.0,254.0 L1180.0,330.0" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow-default)"/>
+<path d="M1180.0,390.0 L1180.0,460.0" fill="none" stroke="#0F766E" stroke-width="1.6" marker-end="url(#arrow-evidence)"/>
+<path d="M870.0,482.0 L900.0,482.0" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow-default)"/>
+<path d="M1070.0,482.0 L1090.0,482.0" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow-default)"/>
+<rect x="30" y="190" width="160" height="64" rx="9" fill="#FEF3C7" stroke="#B45309" stroke-width="1.6"/>
+<text x="110.0" y="218.0" text-anchor="middle" font-size="13" font-weight="600" fill="#451A03" fill-opacity="1">Operator request</text>
+<text x="110.0" y="235.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#451A03" fill-opacity="0.85">MFA · exact subject</text>
+<rect x="220" y="190" width="160" height="64" rx="9" fill="#E0ECFF" stroke="#1D4ED8" stroke-width="1.6"/>
+<text x="300.0" y="218.0" text-anchor="middle" font-size="13" font-weight="600" fill="#0B1F4D" fill-opacity="1">Gate service</text>
+<text x="300.0" y="235.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#0B1F4D" fill-opacity="0.85">authenticates parties</text>
+<polygon points="515.0,162 620,222.0 515.0,282 410,222.0" fill="#E0ECFF" stroke="#1D4ED8" stroke-width="1.6"/>
+<text x="515.0" y="218.0" text-anchor="middle" font-size="13" font-weight="600" fill="#0B1F4D" fill-opacity="1">Authorized</text>
+<text x="515.0" y="235.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#0B1F4D" fill-opacity="0.85">now?</text>
+<rect x="502.4" y="178" width="25.2" height="18" rx="9" fill="#1D4ED8"/><text x="515.0" y="191" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">01</text>
+<rect x="400" y="80" width="230" height="52" rx="9" fill="#FEE2E2" stroke="#B91C1C" stroke-width="1.6"/>
+<text x="515.0" y="102.0" text-anchor="middle" font-size="13" font-weight="600" fill="#450A0A" fill-opacity="1">Refuse and record reason</text>
+<text x="515.0" y="119.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#450A0A" fill-opacity="0.85">no partial authority</text>
+<rect x="370" y="310" width="290" height="112" rx="9" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="515.0" y="339.5" text-anchor="middle" font-size="13" font-weight="600" fill="#334155" fill-opacity="1">Rechecked every time</text>
+<text x="515.0" y="356.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="#334155" fill-opacity="0.85">exact subject and operation</text>
+<text x="515.0" y="371.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="#334155" fill-opacity="0.85">policy and restriction generation</text>
+<text x="515.0" y="386.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="#334155" fill-opacity="0.85">approval expiry and MFA age</text>
+<text x="515.0" y="401.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="#334155" fill-opacity="0.85">stop state (union of all causes)</text>
+<rect x="660" y="190" width="190" height="64" rx="9" fill="#D9F5EF" stroke="#0F766E" stroke-width="1.6"/>
+<text x="755.0" y="218.0" text-anchor="middle" font-size="13" font-weight="600" fill="#042F2E" fill-opacity="1">Decision receipt</text>
+<text x="755.0" y="235.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#042F2E" fill-opacity="0.85">sealed before next step</text>
+<rect x="880" y="190" width="180" height="64" rx="9" fill="#E0ECFF" stroke="#1D4ED8" stroke-width="1.6"/>
+<rect x="888" y="181" width="25.2" height="18" rx="9" fill="#1D4ED8"/><text x="900.6" y="194" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">05</text>
+<text x="970.0" y="218.0" text-anchor="middle" font-size="13" font-weight="600" fill="#0B1F4D" fill-opacity="1">Workflow claim</text>
+<text x="970.0" y="235.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#0B1F4D" fill-opacity="0.85">one operation ID</text>
+<rect x="1090" y="190" width="180" height="64" rx="9" fill="#E0ECFF" stroke="#1D4ED8" stroke-width="1.6"/>
+<rect x="1098" y="181" width="25.2" height="18" rx="9" fill="#1D4ED8"/><text x="1110.6" y="194" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">03</text>
+<text x="1180.0" y="218.0" text-anchor="middle" font-size="13" font-weight="600" fill="#0B1F4D" fill-opacity="1">Executor</text>
+<text x="1180.0" y="235.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#0B1F4D" fill-opacity="0.85">fence each step</text>
+<rect x="1090" y="330" width="180" height="60" rx="9" fill="#F1F5F9" stroke="#475569" stroke-width="1.6"/>
+<text x="1180.0" y="356.0" text-anchor="middle" font-size="13" font-weight="600" fill="#0F172A" fill-opacity="1">AWS provider API</text>
+<text x="1180.0" y="373.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#0F172A" fill-opacity="0.85">may finish later</text>
+<rect x="30" y="310" width="310" height="112" rx="9" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="185.0" y="339.5" text-anchor="middle" font-size="13" font-weight="600" fill="#334155" fill-opacity="1">Retries and replays</text>
+<text x="185.0" y="356.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="#334155" fill-opacity="0.85">same operation ID → recorded result</text>
+<text x="185.0" y="371.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="#334155" fill-opacity="0.85">stale or revoked approval → refused</text>
+<text x="185.0" y="386.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="#334155" fill-opacity="0.85">a retry never renews consent</text>
+<text x="185.0" y="401.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="#334155" fill-opacity="0.85">after any stop → fresh decision</text>
+<rect x="700" y="460" width="170" height="44" rx="22.0" fill="#E0ECFF" stroke="#1D4ED8" stroke-width="1.6"/>
+<text x="785.0" y="485.5" text-anchor="middle" font-size="13" font-weight="600" fill="#0B1F4D" fill-opacity="1">Requested</text>
+<rect x="900" y="460" width="170" height="44" rx="22.0" fill="#F1F5F9" stroke="#475569" stroke-width="1.6"/>
+<text x="985.0" y="485.5" text-anchor="middle" font-size="13" font-weight="600" fill="#0F172A" fill-opacity="1">Accepted</text>
+<rect x="1090" y="460" width="180" height="44" rx="22.0" fill="#D9F5EF" stroke="#0F766E" stroke-width="1.6"/>
+<text x="1180.0" y="485.5" text-anchor="middle" font-size="13" font-weight="600" fill="#042F2E" fill-opacity="1">Independently observed</text>
+<rect x="503.0" y="138.0" width="24.0" height="18" rx="9" fill="#FFFFFF" stroke="#B91C1C" stroke-opacity="0.35"/><text x="515.0" y="151.0" text-anchor="middle" font-size="10.5" fill="#B91C1C">no</text>
+<g transform="translate(0 -18)"><rect x="625.0" y="213.0" width="30.0" height="18" rx="9" fill="#FFFFFF" stroke="#334155" stroke-opacity="0.35"/><text x="640.0" y="226.0" text-anchor="middle" font-size="10.5" fill="#334155">yes</text></g>
+<rect x="1138.0" y="283.0" width="84.0" height="18" rx="9" fill="#FFFFFF" stroke="#334155" stroke-opacity="0.35"/><text x="1180.0" y="296.0" text-anchor="middle" font-size="10.5" fill="#334155">bounded call</text>
+<rect x="1123.0" y="416.0" width="114.0" height="18" rx="9" fill="#FFFFFF" stroke="#0F766E" stroke-opacity="0.35"/><text x="1180.0" y="429.0" text-anchor="middle" font-size="10.5" fill="#0F766E">observer confirms</text>
+<text x="700" y="530" font-size="11" fill="#475569">Recorded separately. A client timeout is not a provider cancellation.</text>
+<rect x="28" y="563" width="22" height="14" rx="4" fill="#FEF3C7" stroke="#B45309" stroke-width="1.4"/>
+<text x="58" y="574" font-size="11" fill="#334155">Human decision</text>
+<rect x="169.39999999999998" y="563" width="22" height="14" rx="4" fill="#E0ECFF" stroke="#1D4ED8" stroke-width="1.4"/>
+<text x="199.39999999999998" y="574" font-size="11" fill="#334155">Deterministic service</text>
+<rect x="353.5" y="563" width="22" height="14" rx="4" fill="#D9F5EF" stroke="#0F766E" stroke-width="1.4"/>
+<text x="383.5" y="574" font-size="11" fill="#334155">Protected evidence</text>
+<rect x="519.3" y="563" width="22" height="14" rx="4" fill="#F1F5F9" stroke="#475569" stroke-width="1.4"/>
+<text x="549.3" y="574" font-size="11" fill="#334155">Owned lab resource</text>
+<rect x="685.0999999999999" y="563" width="22" height="14" rx="4" fill="#FEE2E2" stroke="#B91C1C" stroke-width="1.4"/>
+<text x="715.0999999999999" y="574" font-size="11" fill="#334155">Restrictive / stop path</text>
+<text x="1272" y="578" text-anchor="end" font-size="10.5" fill="#64748B">ByTheMark v0.7.0 · proposed design · not implemented</text>
+</svg>

@@ -1,0 +1,24 @@
+%% Proposed design. Editable logical view. Companion SVG uses a separate layout.
+flowchart LR
+    WC["02 Worker claim"]:::det --> IN["Logging intake"]:::ev
+    DR["01 Decision receipt"]:::ev -->|receipt| LD["Append-only ledger"]:::ev
+    IN -->|versioned claim| LD --> SL["Sealer receipt"]:::ev
+    LD --> VF["06 Deterministic verifier<br/>versioned rules, missing is not success"]:::det
+    SL --> VF
+    OB["06 Independent observer"]:::det -->|observation| VF
+    WI["Daily witness"]:::det --> VF
+    CT["CloudTrail org trail"]:::ev -->|trail records| VF
+    VF --> OK["Supported"]:::ok
+    VF --> BAD["Contradicted"]:::stop
+    VF --> UNK["Unknown"]:::unk
+    OK --> SV["Signed verdict with any gaps"]:::det
+    BAD --> SV
+    UNK --> SV --> HC["Human review<br/>preserve corrections"]:::human
+    classDef human fill:#FEF3C7,stroke:#B45309,color:#451A03
+    classDef det fill:#E0ECFF,stroke:#1D4ED8,color:#0B1F4D
+    classDef ai fill:#F3E8FF,stroke:#7E22CE,color:#3B0764,stroke-dasharray: 6 4
+    classDef ev fill:#D9F5EF,stroke:#0F766E,color:#042F2E
+    classDef lab fill:#F1F5F9,stroke:#475569,color:#0F172A
+    classDef stop fill:#FEE2E2,stroke:#B91C1C,color:#450A0A
+    classDef ok fill:#DCFCE7,stroke:#15803D,color:#052E16
+    classDef unk fill:#F1F5F9,stroke:#64748B,color:#0F172A

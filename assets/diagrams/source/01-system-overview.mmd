@@ -1,0 +1,26 @@
+%% Proposed design. Editable logical view. Companion SVG uses a separate layout.
+flowchart LR
+    H["Human operator<br/>MFA, final decisions"]:::human --> G["05 Approval and workflow"]:::det
+    G --> A["01 Scope and policy authority"]:::det
+    A -->|allow| X["03 Bounded defensive action"]:::det
+    A -->|allow| W["02 Authorized lab check"]:::det
+    subgraph LAB["Isolated lab"]
+      F["Owned service pair A/B"]:::lab
+    end
+    X -->|restrict| F
+    W -->|via gateway| F
+    W -->|claim| I["06 Protected evidence intake"]:::ev
+    A -->|decision receipt| I
+    O["06 Separate observer"]:::det -->|reads independently| F
+    O -->|record| I
+    I --> V["06 Deterministic verifier"]:::det
+    V -->|verdict| E["Evidence view<br/>supported / contradicted / unknown"]:::det
+    E --> H
+    K["04 Knowledge"]:::det -. projection .-> B["05 Model broker<br/>optional, off by default"]:::ai
+    B -. labeled advice .-> E
+    classDef human fill:#FEF3C7,stroke:#B45309,color:#451A03
+    classDef det fill:#E0ECFF,stroke:#1D4ED8,color:#0B1F4D
+    classDef ai fill:#F3E8FF,stroke:#7E22CE,color:#3B0764,stroke-dasharray: 6 4
+    classDef ev fill:#D9F5EF,stroke:#0F766E,color:#042F2E
+    classDef lab fill:#F1F5F9,stroke:#475569,color:#0F172A
+    classDef stop fill:#FEE2E2,stroke:#B91C1C,color:#450A0A

@@ -1,0 +1,50 @@
+%% Proposed design. Editable logical view. Companion SVG uses a separate layout.
+flowchart TB
+    subgraph MGMT["Organization management · outside the independence guarantee"]
+      ORG["Organization controls"]:::det
+      TD["Organization trail definition"]:::det
+    end
+    subgraph CP["Control plane"]
+      GA["01 Gate and scope authority"]:::det
+      WF["05 Workflow and stop state"]:::det
+      MB["05 Model broker (off)"]:::ai
+      VW["Redacted operator view"]:::det
+    end
+    subgraph SB["Sandbox"]
+      EV["02 Bounded evaluator"]:::det
+      NLB["Internal NLB"]:::lab
+      MEM["Members A and B"]:::lab
+      Q["Quarantine SG + ACL"]:::stop
+    end
+    subgraph ST["Security tooling"]
+      PX["Controlled gateway<br/>TLS proxy, stream cutoff"]:::det
+      VF["06 Verifier"]:::det
+      OB["06 Independent observer"]:::det
+      WI["Daily witness"]:::det
+    end
+    subgraph LG["Logging"]
+      IN["Logging intake"]:::ev
+      LD["Ledger + sealed versions"]:::ev
+      AN["Five-minute anchors"]:::ev
+      TR["Trail + observations"]:::ev
+    end
+    subgraph RC["Recovery"]
+      RCP["Recovery copy"]:::ev
+    end
+    OP["Operator (MFA)"]:::human --> VW
+    WF -->|operation ref| EV
+    WF -->|restrict| Q
+    EV -->|read| PX --> NLB --> MEM
+    OB -->|service check| NLB
+    EV -->|SigV4 claim submission| IN
+    LD -->|evidence| VF
+    AN --> WI
+    TD -->|trail delivery| TR
+    TR -->|same-Region replication| RCP
+    OWN["Recovery owner<br/>separate MFA"]:::human --> RCP
+    classDef human fill:#FEF3C7,stroke:#B45309,color:#451A03
+    classDef det fill:#E0ECFF,stroke:#1D4ED8,color:#0B1F4D
+    classDef ai fill:#F3E8FF,stroke:#7E22CE,color:#3B0764,stroke-dasharray: 6 4
+    classDef ev fill:#D9F5EF,stroke:#0F766E,color:#042F2E
+    classDef lab fill:#F1F5F9,stroke:#475569,color:#0F172A
+    classDef stop fill:#FEE2E2,stroke:#B91C1C,color:#450A0A

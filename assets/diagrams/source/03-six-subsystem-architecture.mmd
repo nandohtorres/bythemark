@@ -1,0 +1,22 @@
+%% Proposed design. Editable logical view. Companion SVG uses a separate layout.
+flowchart TB
+    S01["01 Safety<br/>owns authorization<br/>never: evidence correctness"]:::det
+    S05["05 Orchestration<br/>owns workflow, model admission<br/>never: safety override"]:::det
+    S04["04 Knowledge<br/>owns approved projections<br/>never: scope or verification"]:::det
+    S02["02 Evaluation<br/>owns jobs and claims<br/>never: its own verification"]:::det
+    S03["03 Defense<br/>owns incidents and release workflow<br/>never: authority by timeout"]:::det
+    S06["06 Infrastructure and evidence<br/>owns audit and verification<br/>never: facts from missing input"]:::ev
+    S05 -->|decision request| S01
+    S04 -->|authorized projection| S05
+    S01 -->|decision receipt| S02
+    S01 -->|authorization| S03
+    S05 -->|workflow step| S03
+    S03 -->|action records| S06
+    S02 -->|versioned claims| S06
+    S06 -->|signed verdict| OP["Operator"]:::human
+    classDef human fill:#FEF3C7,stroke:#B45309,color:#451A03
+    classDef det fill:#E0ECFF,stroke:#1D4ED8,color:#0B1F4D
+    classDef ai fill:#F3E8FF,stroke:#7E22CE,color:#3B0764,stroke-dasharray: 6 4
+    classDef ev fill:#D9F5EF,stroke:#0F766E,color:#042F2E
+    classDef lab fill:#F1F5F9,stroke:#475569,color:#0F172A
+    classDef stop fill:#FEE2E2,stroke:#B91C1C,color:#450A0A
