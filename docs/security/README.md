@@ -19,7 +19,19 @@ The design depends on correct identity issuance, usable clocks, integrity of the
 | Incident is closed by an unanswered alert | Explicit ownership and independent closure evidence | Test failed delivery and absent responders | One operator cannot guarantee staffed coverage |
 | Change weakens its own checks | Independently controlled policy and isolated proposed code | Change the reviewed revision and challenge the status source | Shared administrator or build dependency |
 | Model repeats instructions embedded in evidence | No operational tools, minimum disclosure and independent output checks | Evaluate untrusted text with the model disabled and enabled | Human overreliance on a persuasive explanation |
+| Security worker is compromised | Suspend the assignment, block reissue and enrollment, deny existing sessions | Confirm that an old session, a new enrollment and a held stream all fail | Effects accepted before suspension |
 | Restored backup reintroduces authority | Reconcile current restrictions and expired data before reactivation | Compare recovery state against independent checkpoints | A regional loss may affect both copies |
+
+## Machine-speed attacks
+
+The FBI's December 2026 advisory, [I-120526-PSA](https://www.ic3.gov/PSA/2026/PSA261205), describes largely automated intrusions. It recommends automatic credential revocation and system isolation, followed by human review. ByTheMark takes the same shape: preapproved, bounded containment acts quickly, and a human owns investigation and restoration.
+
+- Machine credentials are short-lived and task-scoped. No standing worker credential exists.
+- Containment and other defensive API calls have their own rate and spend limits, separate from model budgets. Exhausting a limit holds new work and never releases containment.
+- An IP address or User-Agent alone never triggers a consequential action. The advisory warns that both can be spoofed or stale. Corroborate against current telemetry.
+- Workloads reach AI providers only through the broker. A direct provider connection is a finding.
+
+Behavioral detection of automated attacks is outside this release.
 
 ## Minimum disclosure
 

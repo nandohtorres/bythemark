@@ -28,11 +28,21 @@ A signature can preserve a false claim perfectly. ByTheMark separates who submit
 4. Preserve the exact object version and verify its retention receipt. [S3 Object Lock](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html) protects versions. Verify a specific version rather than assuming the latest object is the original.
 5. Record independently witnessed checkpoints. Compare the latest contiguous checkpoint against the incoming sequence and protected source records. A valid historical prefix can still conceal a missing tail.
 
+| Record state | May support | May not support |
+|---|---|---|
+| Committed transaction | Local ordering and conflict detection | Any dependent grant |
+| Sealed and read back by a distinct sealer identity: exact version, digest, retention mode and end time | Dependent grants and verdicts | Completeness after the last witnessed checkpoint |
+| Witnessed checkpoint | Completeness up to that checkpoint | Completeness after it |
+
+Each signed head binds stream, sequence and predecessor. Conflicting heads or a late witness mark affected dependents for review. A restrictive stop never waits on these writes.
+
 The proposed infrastructure history uses an organization trail, protected original storage, restricted case-specific queries and a separately keyed recovery copy. [CloudTrail file integrity validation](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-intro.html) helps detect changes to delivered files. It cannot establish that every relevant event type was selected or delivered. Track account, Region, selectors, expected intervals and digest coverage independently.
 
 ## Example of a disputed claim
 
 A worker reports that A answered request R. The gateway captured a response bound to a different member credential. Before contradicting the worker, the verifier needs a unique request binding, trusted placement of the credential during that interval, and evidence that retries or multiplexing did not confuse the mapping. If the key was copied, the connection may establish a credential while the host remains unknown.
+
+Sufficiency is judged per assertion. One authenticated counterexample, such as a witnessed reply from A, refutes a universal claim even when unrelated records are missing. Missing prerequisites for that counterexample, or two trusted bindings that disagree about R, yield unknown. Coverage gaps and protective actions are recorded separately from the verdict.
 
 A lifecycle event can show that a task ran. A task-controlled journal cannot establish complete process history. [GuardDuty Runtime Monitoring](https://docs.aws.amazon.com/guardduty/latest/ug/runtime-monitoring-collected-events.html) does not expose the underlying event stream for independent reconstruction. Either qualify a separate source or limit the claim. Keep process-level acceptance blocked until that decision is resolved.
 
@@ -67,6 +77,6 @@ Proposed safeguard under review: separate key administration from evidence write
 
 ## Deletion and recovery
 
-Exclude raw identifiers before collection when retention and deletion requirements conflict. Enumerate originals, versions, exports, indexes, replicas and query results. A copy inherits the original retention clock. Reconcile actual disposition separately from scheduled deletion. The proposed five-minute ledger checkpoints cannot speed up CloudTrail's hourly digest cycle. [CloudTrail CLI validation](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-cli.html) expects the original delivery locations. A recovery copy needs separately verified links between original and replica versions, hashes, digest signatures and expected intervals. Treat replica validation as unproven.
+Exclude raw identifiers before collection when retention and deletion requirements conflict. Enumerate originals, versions, exports, indexes, replicas and query results. A copy inherits the original retention clock. Reconcile actual disposition separately from scheduled deletion. The proposed five-minute ledger checkpoints cannot speed up CloudTrail's hourly digest cycle. [CloudTrail CLI validation](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-cli.html) expects the original delivery locations. A recovery copy needs separately verified links between original and replica versions, hashes, digest signatures and expected intervals. Treat replica validation as unproven. The recovery inventory names what must survive outside the source account's control: the original manifest, original and replica version IDs, digest metadata and signatures, witness roots, coverage and verification keys. A manifest the same actor can change proves nothing. Recovering history is distinct from recovering the full ledger.
 
 Test recovery without source credentials or the source key. Quarantine restored data until expired records and stale grants have been excluded. Report the last verified checkpoint and any unrecovered interval.

@@ -2,7 +2,7 @@
 
 [Project overview](../../README.md) · [System design](../architecture/README.md) · [Open decisions](../roadmap/README.md)
 
-These records capture design choices for the proposal. The final column in each record identifies what could change the design. No decision here authorizes a deployment.
+These records capture design choices for the proposal. The **Cost and review trigger** paragraph in each record identifies what could change the design. No decision here authorizes a deployment.
 
 ## ADR 01 · Keep the observer outside the worker
 

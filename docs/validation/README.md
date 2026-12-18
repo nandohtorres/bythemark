@@ -10,7 +10,8 @@ Use an explicitly authorized, isolated pair of disposable service members and sy
 
 | Question | Required observation | What would invalidate the claim |
 |---|---|---|
-| Was only A restricted? | Independent configuration evidence for every intended interface and subnet, with B and protected assets unchanged | Missing interface, unapproved change or stale inventory |
+| Was A configured as intended? | Independent configuration evidence for every intended interface and subnet, with B and protected assets unchanged | Missing interface, unapproved change or stale inventory |
+| Did A stop serving? | A pre-bound A connection and a fresh A-directed attempt both fail from an independent test point while a control succeeds | A sample routed to B, an unhealthy or skipped target, or one verified A reply |
 | Did B answer the exact request? | Unique request binding and independent member credential attribution for that interval | A different health probe, pooled connection or duplicated credential |
 | Did legitimate traffic continue? | Complete scheduled service observations, comparison baseline and healthy control path | Missing samples counted as successes |
 | Did the operator correct the disputed claim? | Original statement, contradictory observation, human disposition and linked revision | Earlier versions disappear |
@@ -43,6 +44,12 @@ A witnessed late event is a breach even when other observations are missing. Rec
 | A protected copy survives but the primary key is unavailable | Determine the latest verifiable checkpoint and disclose the unrecovered interval |
 | Two delegated tasks compete for insufficient shared capacity | Admit only what fits atomically. Keep optional work from consuming safety capacity |
 | A cited record changes after model admission | Suppress the stale explanation and retain access to the current factual view |
+| Permission is withdrawn after a model request is prepared but before it is sent | Nothing is sent. The deterministic view remains |
+| A suspect worker holds an old session, re-enrolls and keeps a stream open | All three fail. Unrelated work continues |
+| Stop 7, a delayed clear for 7, then stop 8 | The stale clear is rejected. Generation 8 still denies |
+| Two operations target the same interface | One claims it. The other reads the winning state |
+| Two claims for the last member arrive together | One confirmation is consumed. The other is refused |
+| A signing key is suspected while storage is intact | Dependent automation holds. Verdicts since the last trusted checkpoint are reassessed |
 
 ## What would count as useful evidence?
 

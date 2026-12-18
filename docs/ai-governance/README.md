@@ -19,6 +19,8 @@
 | 5. Check the answer | Check citations, field values and required uncertainty against the same authorized versions | Withhold unsafe or stale output. Label hypotheses separately |
 | 6. Record the outcome | A trusted service records request identity, decision, versions, usage and output digest | No model authority to write, move, correct or expire logs |
 
+Revalidate admission at the actual send and display, including cache hits and approved fallback. Keep a protected pre-send record of evidence versions, audience, expiry, policy and withdrawal generations, provider route and reservation. If submission is unknown, treat the disclosure and spend as outstanding. Workloads cannot call a provider directly.
+
 The broker may explain a **contradicted** verdict (a claim that conflicts with an independent observation) when the evidence for that verdict is complete. An unresolved contradiction in the evidence required to answer the question blocks invocation. The original disagreement remains visible even when inference is denied. Deterministic intake can raise an incident before there is enough evidence to explain it.
 
 ## A constrained example

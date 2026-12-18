@@ -28,11 +28,13 @@ For active testing in a personally owned scope, the proposed exception for a sin
 
 A ten-minute wait applies to active testing. The approval's end time is then the earliest of scope expiry, proof expiry, four hours after approval and one hour after the earliest permitted start. The schedule cannot restart a clock. The ten-minute wait is a design rule. The four-hour and one-hour limits are proposals pending an owner decision, and the example below uses them for illustration.
 
-An approval at 10:00 UTC for a 13:30 start has a latest end of 14:00, if scope and proof remain valid. A job with 20 minutes of remaining worst-case activity must therefore start by 13:40:00. With one second of clock uncertainty, the latest permissible dispatch is **13:39:59**, so a dispatch at 13:40 is refused. Check the early side of uncertainty at start and the late side at expiry. Reject an unknown remaining bound. The stop budget never extends permission.
+An approval at 10:00 UTC for a 13:30 start has an exclusive end of 14:00, if scope and proof remain valid. Dispatch plus worst-case remaining activity, including queuing and shutdown, must finish strictly before that end. A job with 20 minutes of remaining activity must start before 13:40:00 with a perfect clock and before 13:39:59 with one second of clock uncertainty. At whole-second precision the latest accepted dispatch is **13:39:58**. Dispatches at 13:39:59 and 13:40 are refused. Check the early side of uncertainty at start and the late side at expiry. Reject an unknown remaining bound. The stop budget never extends permission.
 
 ## One claim, uncertain delivery
 
 Use conditional state changes in a single authoritative store for the claim, relevant revisions and reservations. A proposed DynamoDB transaction protects that local decision. It cannot commit a remote service operation in the same transaction. [DynamoDB transaction idempotency](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transaction-apis.html) has a limited window. Keep an application-level operation record through the full retry and reconciliation horizon.
+
+The claim also serializes writers. Reserve each member, interface and subnet by generation, so two valid operations cannot change the same resource. Bind the prestate and confirmation in the same transaction. A change made outside the workflow is drift: stop and reconcile, never overwrite it.
 
 Consider a workflow that loses a response after the provider accepts a change.
 
@@ -47,7 +49,9 @@ This is a design for detecting ambiguity. It cannot guarantee exactly-once exter
 
 A restrictive request must remain available during an audit outage. Record the request locally where possible and reconcile audit delivery later. Distinguish **requested**, **durably accepted**, **enforcement observed** and **audit recovered**. If no channel reaches the authority, show unconfirmed delivery and deny locally. Never imply remote enforcement from a button press.
 
-Check current restrictions at claim, dispatch and continued use. The direct path targets 30 seconds. The proposed fallback budget allocates 15 seconds of residual permission, 5 seconds for uncertainty, 10 seconds for local restriction and 30 seconds for residual activity. Those allocations total 60 seconds. They are requirements to challenge, not measured provider guarantees.
+Each clear names its domain, scope, cause and expected generation. A clear for an older generation is rejected, so a delayed clear cannot undo a newer stop. Outstanding restrictions combine. Clearing a stop invalidates grants issued before it, and resumption needs independent reconciliation.
+
+Check current restrictions at claim, dispatch and continued use. The direct path targets 30 seconds. The proposed fallback budget allocates 15 seconds of residual permission, 5 seconds for uncertainty, 10 seconds for local restriction and 30 seconds for residual activity. Those allocations total 60 seconds. The ceiling is inclusive. They are requirements to challenge, not measured provider guarantees.
 
 Measure operator-to-acceptance delay separately. For scheduled expiry, measure from the original effective instant. For accepted stops, record the last covered packet, API request and resulting provider effect separately. A lease cannot recall a provider operation already accepted. A path whose required bound cannot be demonstrated stays disabled. See the [validation plan](../validation/README.md) for examples.
 

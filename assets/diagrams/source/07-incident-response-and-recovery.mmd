@@ -7,7 +7,7 @@ flowchart LR
       S1["Restrictive stop"]:::stop --> S2["Deny covered work"]:::stop --> S3["Reconcile outstanding"]:::det --> S4["Preserve restrictions"]:::det --> RV{"Ready to restore?"}:::human
       RV -->|missing or uncertain: hold| S4
       RV -->|all checks pass| R1["Restore member groups<br/>ACL still bound"]:::det --> R2["Recheck, then restore ACL"]:::det --> R3["Independent verification"]:::ev
-      R3 -->|verified| OK["Record outcome"]:::ok
+      R3 -->|verified| OK["Record verified outcome"]:::ok
       R3 -->|uncertain| ES["Escalate, assess isolation"]:::stop
     end
     classDef human fill:#FEF3C7,stroke:#B45309,color:#451A03

@@ -1,4 +1,5 @@
 %% Proposed design. Editable logical view. Companion SVG uses a separate layout.
+%% Shows six of nine account roles. Development, staging and the separate cloud lab are omitted.
 flowchart TB
     subgraph MGMT["Organization management · outside the independence guarantee"]
       ORG["Organization controls"]:::det
@@ -12,7 +13,7 @@ flowchart TB
     end
     subgraph SB["Sandbox"]
       EV["02 Bounded evaluator"]:::det
-      NLB["Internal NLB"]:::lab
+      NLB["Internal NLB<br/>cross-zone on"]:::lab
       MEM["Members A and B"]:::lab
       Q["Quarantine SG + ACL"]:::stop
     end
@@ -35,7 +36,8 @@ flowchart TB
     WF -->|operation ref| EV
     WF -->|restrict| Q
     EV -->|read| PX --> NLB --> MEM
-    OB -->|service check| NLB
+    PX -->|binding for R| OB
+    OB -->|service check, availability only| NLB
     EV -->|SigV4 claim submission| IN
     LD -->|evidence| VF
     AN --> WI

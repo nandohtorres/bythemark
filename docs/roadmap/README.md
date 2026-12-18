@@ -26,7 +26,7 @@ The read-only cloud-posture demonstration in the separate cloud lab follows the 
 | Approval lifetime | Separate advance-consent cap from usable duration | Approve the exact clocks and validate delayed starts, cancellation and uncertainty |
 | Stop boundary | Account separately for traffic, API calls and later effects | Resolve which completion guarantees are required and prove each enabled path under disconnection |
 | Recovery during an outage | Require independently verified completion and a narrow human decision | Decide emergency freeze scope, authority-loss conditions and partial bulk behavior |
-| Workload and member identity | Bind separate identities to a single assignment and observed request | Demonstrate key custody, enrollment and revocation. Decide whether a separate producer signature is required |
+| Workload and member identity | Bind separate identities to a single assignment and observed request | Demonstrate key custody, enrollment, revocation and [suspension of a suspect worker](../security/response.md#suspending-a-suspect-worker-or-signer). Decide whether a separate producer signature is required |
 | Process visibility | Keep worker claims separate from externally visible activity | Qualify an independent process source or narrow the assurance claim |
 | Evidence deadlines | Track distinct missed checks and immediate tamper stops | Validate source latency, monitor independence and response to false pauses |
 | Topology and cost | Begin with protected monitoring and recovery paths | Verify private service reachability, availability boundaries, operating expense and budget |

@@ -2,7 +2,7 @@
 flowchart LR
     D1["Reviewed seed bundle"]:::human --> D2["Human bootstrap"]:::human --> D3["Credential-free checks"]:::det --> D4["Proposed change (PR)<br/>no credentials, no state"]:::lab
     D4 --> J["Trusted checks + scanners"]:::det --> RV{"Restricted?"}:::det
-    RV -->|yes| R3["Second trusted human authors<br/>Owner reviews"]:::human
+    RV -->|yes| R3["Verify second trusted author<br/>of this exact revision, owner reviews"]:::human
     RV -->|no| RO["Owner reviews"]:::human
     R3 --> M["Merge"]:::det
     RO --> M

@@ -67,7 +67,7 @@
 <text x="498.0" y="268.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#0B1F4D" fill-opacity="0.85">pinned task, unique role</text>
 <rect x="368" y="292" width="260" height="50" rx="9" fill="#F1F5F9" stroke="#475569" stroke-width="1.6"/>
 <text x="498.0" y="313.0" text-anchor="middle" font-size="13" font-weight="600" fill="#0F172A" fill-opacity="1">Internal NLB</text>
-<text x="498.0" y="330.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#0F172A" fill-opacity="0.85">TCP passthrough</text>
+<text x="498.0" y="330.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#0F172A" fill-opacity="0.85">TCP passthrough, cross-zone on</text>
 <path d="M498,342 L498,354" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow-default)"/>
 <rect x="368" y="354" width="260" height="50" rx="9" fill="#F1F5F9" stroke="#475569" stroke-width="1.6"/>
 <text x="498.0" y="375.0" text-anchor="middle" font-size="13" font-weight="600" fill="#0F172A" fill-opacity="1">Service members A and B</text>
@@ -137,5 +137,5 @@
 <text x="659" y="734" font-size="11" fill="#334155">Owned lab resource</text>
 <rect x="776" y="723" width="22" height="14" rx="4" fill="#FEE2E2" stroke="#B91C1C" stroke-width="1.4"/>
 <text x="806" y="734" font-size="11" fill="#334155">Restrictive / stop path</text>
-<text x="1262" y="738" text-anchor="end" font-size="10.5" fill="#64748B">ByTheMark v0.7.0 · proposed design · not implemented</text>
+<text x="1262" y="738" text-anchor="end" font-size="10.5" fill="#64748B">ByTheMark v0.7.1 · proposed design · not implemented</text>
 </svg>

@@ -31,20 +31,33 @@ The proposed two-member lab uses dedicated member subnets and a separate observa
 
 A narrowly authorized executor requests the specified restrictive security group and dedicated subnet network ACL changes. It records each step independently and checks the resulting state. A partial application can leave a service exposed. Never infer complete isolation from the first successful change.
 
-Apply the restrictive group first, then associate a prebuilt quarantine ACL. [Network ACLs](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html) are stateless, so rules can block packets crossing the subnet boundary even on an existing flow. This does not establish coverage of every traffic path or a propagation deadline. Restore groups while the restrictive ACL remains attached, then recheck authority before restoring the original ACL last.
+Apply the restrictive group first, then associate a prebuilt quarantine ACL. [Network ACLs](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html) are stateless, so rules can block packets crossing the subnet boundary even on an existing flow. This does not establish coverage of every traffic path or a propagation deadline. Separate the permission to apply containment from the permission to restore. [Replacing an ACL association](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_ReplaceNetworkAclAssociation.html) returns a new association ID, so record each one. Restoring the original ACL is a new association, not a replay. Restore groups while the restrictive ACL remains attached. Read back the exact group sets, membership and rule revisions, then recheck authority before restoring the original ACL last. Reconcile an ambiguous response. Never retry blindly. If quarantine no longer holds, report exposure immediately.
 
 Two provider behaviors make verification essential.
 
 - [EC2 connection tracking](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html) can preserve existing tracked connections after a security group rule changes.
 - [Network Load Balancer health checks](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/target-group-health-checks.html) can fail open when all targets are unhealthy. Routing health cannot serve as the security boundary.
 
-Test existing and new connections, the exact responder, an independent control endpoint and continuity through the surviving member. An outage with a failed observation path is ambiguous. This fixture cannot establish general host quarantine. The effective permissions for each network change, including denial of changes to a sibling, remain unproven.
+Report four results separately: configuration, A reachability, attribution of R and continuity through B. Hold an A connection open before the change. Then challenge it and a fresh A-directed attempt from an authorized independent test point while a control succeeds. If the fixture cannot target A, the result for A is unknown. One verified A reply contradicts cessation even when other samples are missing. An outage with a failed observation path is ambiguous. This fixture cannot establish general host quarantine. The effective permissions for each network change, including denial of changes to a sibling, remain unproven.
 
 ## When both members are affected
 
-Under a separately approved policy, two independently confirmed compromised members may both require containment, including the final serving member. That choice accepts a service outage to limit exposure. Each member still needs its own evidence, available scope and global capacity, current policy, audit and absence of an applicable stop. Duplicate alerts cannot consume the other member's authorization.
+Under a separately approved policy, two independently confirmed compromised members may both require containment, including the final serving member. That choice accepts a service outage to limit exposure. A confirmation comes from an approved source independent of the trigger. It matches the exact account, Region, member and revision within a declared interval, and it is consumed once. Stale, aggregated, synthetic or shared-origin confirmations are rejected. Each member still needs its own evidence, available scope and global capacity, current policy, audit and absence of an applicable stop. Duplicate alerts cannot consume the other member's authorization.
 
 A quiet lab exposes a flaw in a relative storm threshold. If the baseline is zero, any positive incident count can exceed a multiple of that baseline. Missing history is also unsafe. Preserve the restrictive result until a cold-start policy is reviewed. Do not manufacture benign incidents to qualify automation.
+
+## Suspending a suspect worker or signer
+
+A contradicted claim challenges attribution. It does not by itself establish compromise. On credible suspicion, an authenticated responder can suspend the assignment without the worker's cooperation, even while audit is degraded.
+
+1. Preserve the case and advance the restriction generation for that identity.
+2. Block scheduling, role reissue and new enrollment. Invalidate the client binding.
+3. Cut open streams, stop the task and deny existing role sessions. [Revoking role sessions](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_revoke-sessions.html) invalidates credentials issued before a cutoff, not sessions assumed after it, so reissue must already be blocked.
+4. Quarantine late submissions with their original timestamps and origin evidence.
+5. Reassess dependent verdicts since the last independently trusted point.
+6. Independently verify that an old session, a new enrollment and a held stream all fail while unrelated work continues.
+
+Restoration requires a reviewed replacement with a new identity. A suspect verifier, signing key or witness follows the same pattern. Each issuer can be suspended independently. Dependent automation holds, and linked reassessments are issued under a reviewed replacement. A suspect signer cannot certify its own recovery.
 
 ## What a stop changes
 

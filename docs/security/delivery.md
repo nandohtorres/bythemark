@@ -19,7 +19,7 @@ A change that can rewrite its own evaluator could manufacture a passing result. 
 | Promotion | Exact reviewed revision, change record and appropriate human authorization | Changed inputs invalidate approval. Safety-critical changes require a separate trusted human author and final reviewer |
 | Observation | Independent deployment inventory and health evidence | No automatic rollback of protected safeguards or replacement of incident evidence |
 
-The absence of an eligible second person blocks restricted changes. A second service identity does not supply independent human judgment. Review both standard infrastructure checks and project-specific invariants. An example invariant is that an evaluator cannot deploy its own verifier, modify the expected result or read protected evidence back.
+The absence of an eligible second person blocks restricted changes. Second authorship applies to the exact candidate under review, starting with the first restricted seed. Any edit or replacement returns to classification and trusted checks. A second service identity does not supply independent human judgment. Review both standard infrastructure checks and project-specific invariants. An example invariant is that an evaluator cannot deploy its own verifier, modify the expected result or read protected evidence back.
 
 ## Observe effects, including configuration drift
 

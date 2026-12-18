@@ -1,8 +1,8 @@
 # ByTheMark — Cloud Security & AI Governance Architecture
 
-![ByTheMark: cloud security and AI governance architecture, v0.7.0 design specification](assets/diagrams/svg/00-readme-header.svg)
+![ByTheMark: cloud security and AI governance architecture, v0.7.1 design specification](assets/diagrams/svg/00-readme-header.svg)
 
-**v0.7.0 · Architecture and design specification · Proposed AWS design**
+**v0.7.1 · Architecture and design specification · Proposed AWS design**
 
 A defensive security architecture designed to independently verify whether its controls actually worked within explicitly authorized environments, with authorized offensive testing planned for a later milestone. The first proposed check is a benign request to an owned service.
 
@@ -47,7 +47,7 @@ An operator approves a bounded operation in an owned lab. A policy service check
 
 The defensive design leads. Subsystem 02, Evaluation, is the testing half that exists to prove the defenses work. It would run pinned, well-known open-source security tools in isolated, short-lived tasks, and only against targets with a signed, in-date authorization and an exact scope. A target without that record is refused and the refusal is logged.
 
-The planned targets are deliberately vulnerable open-source labs, deployed and operated by the author in separate lab accounts:
+The planned targets are deliberately vulnerable open-source labs that the author would deploy and operate in separate lab accounts:
 
 1. **OWASP Juice Shop.** A web application target. The first defensive drill also uses it as the two-member service.
 2. **IAM Vulnerable.** Read-only cloud-posture review and IAM privilege-path analysis in a dedicated lab account.
@@ -78,7 +78,7 @@ Consider the isolation scenario from [What would convince you that a service was
 
 ## Trust boundaries and trade-offs
 
-The [AWS layout](docs/architecture/README.md) proposes failover between two members in one Region. The observer has its own credentials and decision rights but shares the AWS control plane and the lab load balancer. A compromised management account falls outside the independence claim.
+The [AWS layout](docs/architecture/README.md) proposes failover between two members in one Region. Failover here means response availability, not session or transaction continuity. The observer has its own credentials and decision rights but shares the AWS control plane and the lab load balancer. A compromised management account falls outside the independence claim.
 
 - **Availability.** An approved policy may isolate the final serving member after independent confirmation of compromise, accepting an outage. Loss of authority blocks new consequential work. An emergency stop can still be requested during an audit outage. Proving when remote effects cease remains an open engineering problem.
 - **Independence.** Separate AWS accounts and credentials add cost. A shared administrator or compromised deployment path could still undermine several controls at once.
